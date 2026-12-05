@@ -38,6 +38,6 @@ jobs:
           files: ${{ env.APK }}
       - name: Guardar para descargar en la app
         run: |
-          mkdir out && cp "$APK" out/ && cd out
+          mkdir out && split -b 800k -d -a 3 "$APK" "out/$APK.part-" && cd out
           git init -q -b apk-builds && git add . && git -c user.name=a -c user.email=a@a.a commit -q -m APK
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk-builds

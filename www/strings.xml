@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">TouchFix</string>
+    <string name="accessibility_description">TouchFix adapta zonas táctiles seleccionadas mediante gestos virtuales iniciados por el usuario.</string>
+</resources>
