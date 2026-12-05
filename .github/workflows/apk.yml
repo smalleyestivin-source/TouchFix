@@ -5,6 +5,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      APK: touchfix-${{ github.run_number }}.apk
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,9 +28,16 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
+      - name: Renombrar APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "$APK"
       - name: Publicar APK
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
           name: APK ${{ github.run_number }}
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          files: ${{ env.APK }}
+      - name: Guardar para descargar en la app
+        run: |
+          mkdir out && cp "$APK" out/ && cd out
+          git init -q -b apk-builds && git add . && git -c user.name=a -c user.email=a@a.a commit -q -m APK
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk-builds
